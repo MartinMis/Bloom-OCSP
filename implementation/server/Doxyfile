@@ -1,0 +1,66 @@
+# --- Informácie o projekte ---
+PROJECT_NAME           = "Príloha E: Technická dokumentácia kódu serveru"
+PROJECT_BRIEF          = "FIIT-182905-116252"
+
+# --- Výstupný jazyk ---
+OUTPUT_LANGUAGE        = Slovak
+
+# --- Vstupné súbory ---
+INPUT                  = ./
+RECURSIVE              = YES
+FILE_PATTERNS          = *.py
+EXCLUDE                =
+EXCLUDE_PATTERNS       = */test/* */tests/* */build/* */__pycache__/* */venv/* */.venv/* */env/*
+
+# --- Python-specifické nastavenia ---
+OPTIMIZE_OUTPUT_JAVA   = NO
+EXTENSION_MAPPING      = py=Python
+PYTHON_DOCSTRING       = NO
+PYTHONDOC_COMPAT = YES
+
+# --- Extrakcia ---
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_PACKAGE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+JAVADOC_AUTOBRIEF      = YES
+QT_AUTOBRIEF           = YES
+SORT_MEMBER_DOCS       = YES
+WARN_IF_UNDOCUMENTED   = YES
+
+# --- Prehliadanie zdrojov ---
+SOURCE_BROWSER         = YES
+INLINE_SOURCES         = YES
+REFERENCED_BY_RELATION = YES
+REFERENCES_RELATION    = YES
+
+# --- Diagramy (vyžaduje Graphviz) ---
+HAVE_DOT               = YES
+CALL_GRAPH             = YES
+CALLER_GRAPH           = YES
+CLASS_GRAPH            = YES
+COLLABORATION_GRAPH    = YES
+DOT_IMAGE_FORMAT       = pdf
+INTERACTIVE_SVG        = NO
+
+# --- LaTeX / PDF výstup (LuaLaTeX kvôli kompatibilite so slovenčinou) ---
+GENERATE_LATEX         = YES
+LATEX_OUTPUT           = latex
+LATEX_CODE_HIGHLIGHTER = minted
+COMPACT_LATEX          = YES
+PAPER_TYPE             = a4
+USE_PDFLATEX           = YES
+LATEX_CMD_NAME         = lualatex
+PDF_HYPERLINKS         = YES
+LATEX_BATCHMODE        = NO
+LATEX_HIDE_INDICES     = NO
+LATEX_EXTRA_STYLESHEET = doxy-slovak-fix.sty
+LATEX_EXTRA_PACKAGES = longtable
+
+# --- Ostatné formáty ---
+GENERATE_HTML          = NO
+HTML_OUTPUT            = html
+GENERATE_XML           = NO
+GENERATE_RTF           = NO
+GENERATE_MAN           = NO

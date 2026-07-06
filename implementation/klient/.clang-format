@@ -1,0 +1,6 @@
+BasedOnStyle: LLVM
+IndentWidth: 4
+PointerAlignment: Left
+IndentPPDirectives: BeforeHash
+PPIndentWidth: -1 
+ColumnLimit: 140

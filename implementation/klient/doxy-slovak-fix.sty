@@ -1,0 +1,119 @@
+\usepackage{luatex85}
+\usepackage{longtable}
+\usepackage{geometry}
+
+% FIX: Wrap the original DoxyEnumFields (defined by doxygen.sty) inside
+% \shorthandoff so Slovak's active "-", '"', "'" and "^" cannot corrupt
+% longtable's \ifnum arithmetic during \end{DoxyEnumFields}.
+% Using \AtBeginDocument ensures doxygen.sty has already defined it.
+\AtBeginDocument{%
+  \let\OrigDoxyEnumFields\DoxyEnumFields
+  \let\OrigEndDoxyEnumFields\endDoxyEnumFields
+  \renewenvironment{DoxyEnumFields}[1]{%
+    \shorthandoff{-"'^}%
+    \OrigDoxyEnumFields{#1}%
+  }{%
+    \OrigEndDoxyEnumFields
+    \shorthandon{-"'^}%
+  }%
+}
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{doxy-slovak-fix}[2026/04/28 v11.0]
+
+\AtBeginDocument{%
+  \renewcommand{\familydefault}{\rmdefault}%
+  \normalfont
+}
+% Define title block separately to avoid parser issues in \renewenvironment
+\newcommand{\mytitleblock}{%
+  {\fontspec[BoldFont={lmroman10-bold}]{lmroman10-regular}\LARGE\bfseries Príloha D: Technická dokumentácia kódu klienta\par}%
+  \vspace{0.5em}%
+  {\fontspec{lmroman10-regular}\large FIIT-182905-116252 \par}%
+  \vspace{0.5em}%
+  {\fontspec{lmroman10-regular}\large Dokumentácia vygenerovaná prostredníctvom nástroja Doxygen\par}%
+  \vspace{2em}%
+}
+
+\usepackage{array}
+
+\renewenvironment{DoxyParams}[2][]{%
+  \topsep 0pt
+  \parskip 0pt
+  \partopsep 0pt
+  \begin{longtable}[l]{>{\ttfamily}p{0.15\textwidth}p{0.815\textwidth}}%
+}{%
+  \end{longtable}%
+}
+
+% Discard Doxygen's titlepage content, output our own instead
+\renewenvironment{titlepage}{%
+  \setbox0=\vbox\bgroup%
+}{%
+  \egroup%
+  \mytitleblock%
+}
+
+% Use titlesec to make \section left-aligned, no extra top spacing
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries\raggedright}{\thesection}{1em}{}
+\titlespacing*{\section}{0pt}{0pt}{*2}
+
+% Redirect \doxysection to numbered \section (left-aligned via titlesec above)
+\AtBeginDocument{%
+  \renewcommand{\doxysection}[1]{\section{#1}}%
+}
+
+% Make \pagenumbering a no-op — Doxygen calls it 3 times and resets counter each time
+\renewcommand{\pagenumbering}[1]{%
+  \renewcommand{\thepage}{D-\arabic{page}}%
+}
+
+% FIX: doxygen.sty loads helvet and courier as Type1/T1 fonts, which are invisible
+% to LuaLaTeX's TU encoding system, producing hundreds of "font shape undefined"
+% warnings.  Override with the OpenType TeX Gyre equivalents via fontspec.
+\AtBeginDocument{%
+  \setsansfont{TeX Gyre Heros}[
+    BoldFont       = {*-Bold},
+    ItalicFont     = {*-Italic},
+    BoldItalicFont = {*-BoldItalic}
+  ]%
+  \setmonofont{TeX Gyre Cursor}[
+    BoldFont       = {*-Bold},
+    ItalicFont     = {*-Italic},
+    BoldItalicFont = {*-BoldItalic}
+  ]%
+}
+
+\AtBeginDocument{%
+  % Override Doxygen's own margin setup after it has loaded
+  \newgeometry{
+    twoside,
+    inner=3.5cm,
+    outer=2.5cm,
+    top=2.5cm,
+    bottom=3cm
+  }%
+  \renewcommand{\thepage}{D-\arabic{page}}%
+  \cleardoublepage%
+  \fancyhead{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyfoot{}%
+  % Outside-edge alternating page numbers: right on odd pages, left on even pages
+  \fancyfoot[RO,LE]{\thepage}%
+  % Patch DoxyCode to disable Slovak active characters inside code blocks
+  \let\OrigDoxyCode\DoxyCode
+  \let\OrigEndDoxyCode\endDoxyCode
+  \renewenvironment{DoxyCode}[1]{%
+    \catcode`\"=12\relax
+    \catcode`\'=12\relax
+    \catcode`\-=12\relax
+    \catcode`\^=12\relax
+    \OrigDoxyCode{#1}%
+  }{%
+    \OrigEndDoxyCode%
+  }%
+}
+
+\endinput
